@@ -85,6 +85,8 @@ export const skills = [
         es: 'Agente de programación en el terminal', en: 'Coding agent in the terminal' },
       { name: 'ChatGPT', icon: 'openai', kind: 'brand', color: '#10A37F',
         es: 'Investigación, ideas y redacción', en: 'Research, ideas and writing' },
+      { name: 'n8n', icon: 'n8n', kind: 'brand', color: '#EA4B71',
+        es: 'Automatización de flujos de trabajo', en: 'Workflow automation' },
       { name: { es: 'Automatización de catálogos (CSV)', en: 'Catalogue automation (CSV)' },
         icon: 'table', kind: 'line', color: '#2E9E6B',
         es: 'Fichas de producto generadas con IA', en: 'AI-generated product listings' },
