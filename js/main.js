@@ -8,6 +8,7 @@ import { openSheet } from './sheet.js';
 import { initCookies } from './cookies.js';
 import { initTerminal } from './terminal.js';
 import { initDrawer } from './drawer.js';
+import { initTrack } from './track.js';
 
 initTheme();
 initDesk();
@@ -18,6 +19,7 @@ initSkills();
 initContact();
 initCookies();
 initTerminal();
+initTrack();
 
 document.getElementById('year').textContent = new Date().getFullYear();
 

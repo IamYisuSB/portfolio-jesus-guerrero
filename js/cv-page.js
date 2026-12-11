@@ -5,6 +5,7 @@
 import { lang } from './i18n.js';
 import { initTheme } from './theme.js';
 import { initCookies } from './cookies.js';
+import { initTrack } from './track.js';
 import { site } from './data/site.js';
 import { cv } from './data/cv.js';
 import { experience, education, languages } from './data/experience.js';
@@ -129,6 +130,7 @@ function render() {
 initTheme();
 render();
 initCookies();
+initTrack();
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
 document.getElementById('cv-print')?.addEventListener('click', () => window.print());

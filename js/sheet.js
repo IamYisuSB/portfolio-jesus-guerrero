@@ -6,6 +6,7 @@
 import { lang, t } from './i18n.js';
 import { getProject } from './data/projects.js';
 import { site } from './data/site.js';
+import { track } from './track.js';
 
 const PLACEHOLDER = '[PLACEHOLDER]';
 let dialog;
@@ -299,6 +300,7 @@ export function openSheet(id, trigger = document.activeElement) {
   dialog.showModal();
   dialog.scrollTop = 0;
   dialog.querySelector('.sheet__close').focus();
+  track(`ficha:${id}`);
 }
 
 export function close() {

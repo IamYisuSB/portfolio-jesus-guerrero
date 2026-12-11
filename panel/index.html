@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de clics · Jesús Guerrero</title>
+  <!-- Página privada: no debe aparecer en buscadores ni en el sitemap -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/fonts.css?v=48">
+  <link rel="stylesheet" href="/css/base.css?v=48">
+  <link rel="stylesheet" href="/css/components.css?v=48">
+  <style>
+    [hidden] { display: none !important; }
+    body { min-height: 100vh; padding: clamp(24px, 5vw, 56px) var(--gutter); }
+    .panel { max-width: 960px; margin: 0 auto; }
+    .panel h1 { font-family: var(--f-display); font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0 0 .25em; }
+    .panel__intro { color: var(--c-muted); margin: 0 0 2rem; }
+    .panel__login { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .panel__login input {
+      font: inherit; padding: 10px 14px; min-width: 260px;
+      border: 1px solid var(--c-border); border-radius: var(--radius-sm);
+      background: var(--c-surface); color: var(--c-text);
+    }
+    .panel__msg { color: var(--c-accent-text); min-height: 1.5em; }
+    .panel__tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 1rem; }
+    .panel__wrap { overflow-x: auto; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { padding: 10px 14px; text-align: right; border-bottom: 1px solid var(--c-border); white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; }
+    thead th { font-family: var(--f-mono); font-size: .8rem; color: var(--c-muted); font-weight: 500; }
+    tbody tr:last-child td { border-bottom: 0; }
+    td.is-zero { color: var(--c-muted); opacity: .6; }
+    .panel__group td { font-family: var(--f-mono); font-size: .75rem; color: var(--c-muted); text-transform: uppercase; letter-spacing: .06em; padding-top: 18px; }
+    .panel__key { font-family: var(--f-mono); font-size: .75rem; color: var(--c-muted); margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <h1>Panel de clics</h1>
+    <p class="panel__intro">Contadores anónimos de los botones y enlaces del portfolio. Las visitas están en la pestaña Analytics de Vercel.</p>
+
+    <form class="panel__login" id="login">
+      <label class="visually-hidden" for="pass">Contraseña</label>
+      <input type="password" id="pass" autocomplete="current-password" placeholder="Contraseña" required>
+      <button class="btn btn--accent" type="submit">Entrar</button>
+    </form>
+    <p class="panel__msg" id="msg" role="status"></p>
+
+    <section id="data" hidden>
+      <div class="panel__tools">
+        <p class="mono" id="updated"></p>
+        <button class="btn btn--ghost btn--sm" type="button" id="logout">Salir</button>
+      </div>
+      <div class="panel__wrap">
+        <table>
+          <thead id="thead"></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    const KEY = 'panel-pass'; // solo en esta pestaña (sessionStorage)
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    const LABELS = {
+      'cv-pdf': 'Descarga del CV (PDF)',
+      'cv-imprimir': 'Imprimir / guardar CV',
+      email: 'Clic en el email',
+      linkedin: 'LinkedIn',
+      github: 'GitHub',
+      'play-store': 'Google Play',
+    };
+    const group = (e) => e.startsWith('ficha:') ? 'Fichas abiertas'
+      : e.startsWith('web:') ? 'Webs externas' : 'Contacto y CV';
+    const label = (e) => LABELS[e] || e.replace(/^(ficha|web):/, '');
+    const ORDER = ['Contacto y CV', 'Fichas abiertas', 'Webs externas'];
+    const monthName = (m) => new Date(`${m}-01T00:00:00Z`)
+      .toLocaleDateString('es-ES', { month: 'short', year: '2-digit', timeZone: 'UTC' });
+
+    function render({ total, months }) {
+      const ms = Object.keys(months);
+      $('thead').innerHTML = `<tr><th>Evento</th>${ms.map((m) => `<th>${monthName(m)}</th>`).join('')}<th>Total</th></tr>`;
+
+      const events = Object.keys(total).sort((a, b) => total[b] - total[a]);
+      if (!events.length) {
+        $('tbody').innerHTML = `<tr><td colspan="${ms.length + 2}">Aún no hay clics registrados.</td></tr>`;
+      } else {
+        const cell = (n = 0) => `<td class="${n ? '' : 'is-zero'}">${n}</td>`;
+        $('tbody').innerHTML = ORDER.map((g) => {
+          const rows = events.filter((e) => group(e) === g);
+          if (!rows.length) return '';
+          return `<tr class="panel__group"><td colspan="${ms.length + 2}">${g}</td></tr>` + rows.map((e) =>
+            `<tr><td>${esc(label(e))}</td>${ms.map((m) => cell(months[m][e])).join('')}${cell(total[e])}</tr>`
+          ).join('');
+        }).join('');
+      }
+      $('updated').textContent = `Actualizado: ${new Date().toLocaleString('es-ES')}`;
+      $('login').hidden = true;
+      $('data').hidden = false;
+    }
+
+    async function load(pass) {
+      $('msg').textContent = 'Cargando…';
+      try {
+        const r = await fetch('/api/stats/', { headers: { Authorization: `Bearer ${pass}` }, cache: 'no-store' });
+        if (r.status === 401) { sessionStorage.removeItem(KEY); $('msg').textContent = 'Contraseña incorrecta.'; return; }
+        if (!r.ok) throw new Error(r.status);
+        sessionStorage.setItem(KEY, pass);
+        $('msg').textContent = '';
+        render(await r.json());
+      } catch (err) {
+        $('msg').textContent = `No se pudieron cargar los datos (${err.message}).`;
+      }
+    }
+
+    $('login').addEventListener('submit', (e) => { e.preventDefault(); load($('pass').value); });
+    $('logout').addEventListener('click', () => {
+      sessionStorage.removeItem(KEY);
+      $('data').hidden = true; $('login').hidden = false; $('pass').value = '';
+    });
+    const saved = sessionStorage.getItem(KEY);
+    if (saved) load(saved);
+  </script>
+</body>
+</html>
