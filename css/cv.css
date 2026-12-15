@@ -13,6 +13,7 @@
   margin: 0 auto 20px;
 }
 .cv-toolbar__hint { color: var(--c-muted); font-size: .875rem; }
+.cv-toolbar__actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* La hoja: siempre papel blanco, en claro y en oscuro */
 .cv-sheet {

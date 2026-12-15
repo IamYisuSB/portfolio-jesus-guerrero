@@ -16,13 +16,19 @@ let gallery = null; // { items, index }
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** Texto con marca visual si aún es [PLACEHOLDER]. */
-const text = (s) => (s === PLACEHOLDER ? `<span class="is-placeholder">${s}</span>` : esc(s));
+// Lo pendiente ([PLACEHOLDER]) solo se ve en local, para saber qué falta por rellenar.
+// En la web publicada se oculta: filas, chips, año y botones sin URL.
+const SHOW_TODO = ['localhost', '127.0.0.1'].includes(location.hostname);
+const isTodo = (v) => v === PLACEHOLDER;
+const shown = (v) => v !== undefined && v !== null && (SHOW_TODO || !isTodo(v));
+
+/** Texto con marca visual si aún es [PLACEHOLDER] (vacío en la web publicada). */
+const text = (s) => (isTodo(s) ? (SHOW_TODO ? `<span class="is-placeholder">${s}</span>` : '') : esc(s));
 
 const isRealUrl = (u) => typeof u === 'string' && /^https?:\/\//.test(u);
 /** Ruta de una imagen: texto, o { es, en } si cambia según el idioma. */
 const srcOf = (src) => (typeof src === 'string' ? src : src[lang]);
-const chips = (list, cls = '') => `<ul class="sheet__chips mono ${cls}" role="list">${list.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`;
+const chips = (list, cls = '') => `<ul class="sheet__chips mono ${cls}" role="list">${list.map((s) => `<li>${text(s)}</li>`).join('')}</ul>`;
 
 function build() {
   dialog = document.createElement('dialog');
@@ -204,7 +210,7 @@ function rows(p, c) {
     ['sheet.challenge', c.challenge],
     ['sheet.work', c.work],
     ['sheet.result', c.result],
-  ].filter(([, v]) => v !== undefined);
+  ].filter(([, v]) => shown(v));
   return `
     <dl class="sheet__rows">
       ${items.map(([k, v]) => `<div><dt>${t(k)}</dt><dd>${text(v)}</dd></div>`).join('')}
@@ -221,7 +227,7 @@ function actions(p, c) {
     out.push(`<a class="btn btn--accent" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(c.cta)} ${ext}</a>`);
   } else if (c.cta && c.ctaHref) {
     out.push(`<a class="btn btn--accent" href="${esc(c.ctaHref)}">${esc(c.cta)}</a>`);
-  } else if (c.cta && p.url === PLACEHOLDER) {
+  } else if (c.cta && p.url === PLACEHOLDER && SHOW_TODO) {
     out.push(`<span class="btn btn--accent is-disabled">${esc(c.cta)} · <span class="is-placeholder">URL</span></span>`);
   }
 
@@ -234,7 +240,7 @@ function actions(p, c) {
 
   if (isRealUrl(p.repo)) {
     out.push(`<a class="btn btn--ghost" href="${esc(p.repo)}" target="_blank" rel="noopener">${t('sheet.code')} ${ext}</a>`);
-  } else if (p.repo === PLACEHOLDER) {
+  } else if (p.repo === PLACEHOLDER && SHOW_TODO) {
     out.push(`<span class="btn btn--ghost is-disabled">${t('sheet.code')} · <span class="is-placeholder">URL</span></span>`);
   }
 
@@ -243,11 +249,13 @@ function actions(p, c) {
 
 function renderProject(p) {
   const c = p[lang];
+  const stack = p.stack.filter(shown);
+  const tools = p.tools.filter(shown);
   const facts = [
     [t('sheet.type'), chips(p.types.map((ty) => t(`type.${ty}`)), 'sheet__chips--type')],
-    [t('sheet.year'), `<p>${text(p.year)}</p>`],
-    p.stack.length ? [t('sheet.stack'), chips(p.stack)] : null,
-    p.tools.length ? [t('sheet.tools'), chips(p.tools)] : null,
+    shown(p.year) ? [t('sheet.year'), `<p>${text(p.year)}</p>`] : null,
+    stack.length ? [t('sheet.stack'), chips(stack)] : null,
+    tools.length ? [t('sheet.tools'), chips(tools)] : null,
   ].filter(Boolean);
 
   return `

@@ -105,7 +105,7 @@
   <link rel="stylesheet" href="/css/components.css?v=48">
   <link rel="stylesheet" href="/css/legal.css?v=48">
   <link rel="stylesheet" href="/css/extras.css?v=48">
-  <link rel="stylesheet" href="/css/cv.css?v=48">
+  <link rel="stylesheet" href="/css/cv.css?v=49">
 
   <!-- Vercel Web Analytics: sin cookies ni identificadores persistentes -->
   <script defer src="/_vercel/insights/script.js"></script>
@@ -132,7 +132,7 @@
           <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
           <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
         </button>
-        <a class="btn btn--accent btn--sm" href="/cv/"><span class="nav__cta-long">Mi </span>CV</a>
+        <a class="btn btn--accent btn--sm" href="/cv/"><span class="nav__cta-long">Ver </span>CV</a>
       </div>
     </nav>
   </header>
@@ -140,8 +140,10 @@
   <main id="main" class="cv-page">
     <div class="cv-toolbar container">
       <a class="page-head__back mono" href="/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver al portfolio</a>
-      <button class="btn btn--accent" type="button" id="cv-print" data-track="cv-imprimir"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>Imprimir o guardar en PDF</button>
-      <p class="cv-toolbar__hint">Consejo: en el diálogo de impresión elige «Guardar como PDF» y desactiva los encabezados.</p>
+      <div class="cv-toolbar__actions">
+        <button class="btn btn--ghost" type="button" id="cv-print" data-track="cv-imprimir"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>Imprimir</button>
+        <a class="btn btn--accent" href="/cv/jesus-guerrero-sances-cv.pdf" download="Jesús Guerrero Sances – CV.pdf"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Descargar PDF</a>
+      </div>
     </div>
     <div class="cv-sheet" id="cv"></div>
   </main>
