@@ -16,7 +16,7 @@ export const experience = [
       place: 'Granada',
       summary: 'Desarrollo webs corporativas, tiendas online y aplicaciones a medida, desde el diseño hasta la publicación y el mantenimiento. Trabajo de forma autónoma con clientes de distintos sectores, gestionando cada proyecto de principio a fin.',
       highlights: [
-        'Diseño y desarrollo de webs corporativas y landing pages con WordPress, Elementor, Gutenberg y Astro.',
+        'Diseño y desarrollo de webs corporativas y landing pages con WordPress, Elementor y Gutenberg, y con Astro mediante desarrollo asistido por IA.',
         'Creación y configuración de tiendas online con WooCommerce: catálogo, pasarelas de pago, envíos e impuestos.',
         'Maquetación responsive con HTML, CSS y JavaScript, cuidando el rendimiento, el SEO técnico y la accesibilidad.',
         'Mantenimiento web: actualizaciones, copias de seguridad, seguridad y soporte continuo.',
@@ -29,7 +29,7 @@ export const experience = [
       place: 'Granada, Spain',
       summary: 'I build business websites, online shops and custom web apps, from design to launch and maintenance. I work independently with clients from different sectors, managing each project end to end.',
       highlights: [
-        'Design and development of business websites and landing pages with WordPress, Elementor, Gutenberg and Astro.',
+        'Design and development of business websites and landing pages with WordPress, Elementor and Gutenberg, and with Astro through AI-assisted development.',
         'Building and setting up WooCommerce online shops: catalogue, payment gateways, shipping and taxes.',
         'Responsive front-end development with HTML, CSS and JavaScript, with a focus on performance, technical SEO and accessibility.',
         'Website maintenance: updates, backups, security and ongoing support.',
@@ -51,8 +51,8 @@ export const education = [
       es: ['Desarrollo de software en el entorno cliente', 'Desarrollo de software en el entorno servidor', 'Implantación, pruebas y documentación de aplicaciones web'],
       en: ['Client-side software development', 'Server-side software development', 'Deploying, testing and documenting web applications'],
     },
-    es: { title: 'Certificado de Desarrollo de Aplicaciones con Tecnologías Web', center: 'Atlántida CIPED' },
-    en: { title: 'Certificate in Web Technology Application Development', center: 'Atlántida CIPED' },
+    es: { title: 'Certificado de Desarrollo de Aplicaciones con Tecnologías Web', center: 'Atlántida CIDEP' },
+    en: { title: 'Certificate in Web Technology Application Development', center: 'Atlántida CIDEP' },
   },
   {
     period: '2026',
