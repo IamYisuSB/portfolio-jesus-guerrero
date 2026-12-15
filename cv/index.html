@@ -105,11 +105,11 @@
   <link rel="stylesheet" href="/css/components.css?v=48">
   <link rel="stylesheet" href="/css/legal.css?v=48">
   <link rel="stylesheet" href="/css/extras.css?v=48">
-  <link rel="stylesheet" href="/css/cv.css?v=49">
+  <link rel="stylesheet" href="/css/cv.css?v=50">
 
   <!-- Vercel Web Analytics: sin cookies ni identificadores persistentes -->
   <script defer src="/_vercel/insights/script.js"></script>
-  <script type="module" src="/js/cv-page.js?v=49"></script>
+  <script type="module" src="/js/cv-page.js?v=50"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -141,11 +141,28 @@
     <div class="cv-toolbar container">
       <a class="page-head__back mono" href="/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver al portfolio</a>
       <div class="cv-toolbar__actions">
-        <button class="btn btn--ghost" type="button" id="cv-print" data-track="cv-imprimir"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>Imprimir</button>
+        <a class="btn btn--ghost" href="/cv/jesus-guerrero-sances-cv.pdf" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>Abrir</a>
         <a class="btn btn--accent" href="/cv/jesus-guerrero-sances-cv.pdf" download="Jesús Guerrero Sances – CV.pdf"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Descargar PDF</a>
       </div>
     </div>
-    <div class="cv-sheet" id="cv"></div>
+    <div class="cv-viewer">
+      <object class="cv-viewer__pdf" data="/cv/jesus-guerrero-sances-cv.pdf#view=FitH" type="application/pdf" aria-label="CV de Jesús Guerrero en PDF">
+        <div class="cv-viewer__fallback">
+          <p>Tu navegador no puede mostrar el PDF dentro de la página. Ábrelo o descárgalo:</p>
+          <div class="cv-toolbar__actions">
+            <a class="btn btn--ghost" href="/cv/jesus-guerrero-sances-cv.pdf" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>Abrir</a>
+            <a class="btn btn--accent" href="/cv/jesus-guerrero-sances-cv.pdf" download="Jesús Guerrero Sances – CV.pdf"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Descargar PDF</a>
+          </div>
+        </div>
+      </object>
+      <div class="cv-viewer__fallback">
+        <p>Tu navegador no puede mostrar el PDF dentro de la página. Ábrelo o descárgalo:</p>
+        <div class="cv-toolbar__actions">
+          <a class="btn btn--ghost" href="/cv/jesus-guerrero-sances-cv.pdf" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>Abrir</a>
+          <a class="btn btn--accent" href="/cv/jesus-guerrero-sances-cv.pdf" download="Jesús Guerrero Sances – CV.pdf"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Descargar PDF</a>
+        </div>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer container">

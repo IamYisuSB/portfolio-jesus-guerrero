@@ -22,6 +22,8 @@ export const skills = [
         es: 'Interacción y lógica en el navegador', en: 'Browser interactivity and logic' },
       { name: 'PHP', icon: 'server', kind: 'line', color: '#777BB4',
         es: 'Lógica de servidor, temas y plugins', en: 'Server-side logic, themes and plugins' },
+      { name: 'Node.js', icon: 'bolt', kind: 'line', color: '#5FA04E',
+        es: 'Scripts y funciones serverless, con apoyo de IA', en: 'Scripts and serverless functions, AI-assisted' },
       { name: { es: 'Bases de datos (MySQL)', en: 'Databases (MySQL)' },
         icon: 'database', kind: 'line', color: '#00758F',
         es: 'Consultas SQL y modelado de datos', en: 'SQL queries and data modelling' },
@@ -72,6 +74,8 @@ export const skills = [
         es: 'Repositorios y control de versiones', en: 'Repositories and version control' },
       { name: 'phpMyAdmin', icon: 'panel', kind: 'line', color: '#F29111', ink: '#16202E',
         es: 'Gestión y mantenimiento de bases de datos', en: 'Database management and upkeep' },
+      { name: 'cPanel', icon: 'server', kind: 'line', color: '#FF6C2C', ink: '#16202E',
+        es: 'Hosting: dominios, correo, SSL y copias de seguridad', en: 'Hosting: domains, email, SSL and backups' },
     ],
   },
   {

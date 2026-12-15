@@ -21,6 +21,7 @@ const types = {
   '.avif': 'image/avif',
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
+  '.pdf': 'application/pdf',
 };
 
 http.createServer((req, res) => {

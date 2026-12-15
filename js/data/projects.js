@@ -501,7 +501,7 @@ export const projects = [
       { src: '/img/proyectos/este-portfolio/03.webp?v=2', alt: { es: 'Sección de habilidades en modo oscuro', en: 'Skills section in dark mode' } },
       { src: '/img/proyectos/este-portfolio/04.webp?v=2', alt: { es: 'Versión móvil: los objetos se apilan bajo el titular', en: 'Mobile version: objects stack below the headline' } },
     ],
-    stack: ['HTML', 'CSS', 'JavaScript'],
+    stack: ['HTML', 'CSS', 'JavaScript', 'Node.js'],
     tools: ['Visual Studio Code', 'Claude Code'],
     // "Cómo está hecha": fragmentos reales del código, comentados
     code: [
