@@ -331,6 +331,8 @@
 }
 .skill:hover .skill__icon { transform: translateY(-2px) rotate(-6deg) scale(1.06); }
 .skill__icon svg { width: 24px; height: 24px; fill: currentColor; }
+/* Logos que son texto (MySQL, Woo, cPanel, Go): más grandes para que se lean */
+.skill__icon:is([data-icon="mysql"], [data-icon="woocommerce"], [data-icon="cpanel"], [data-icon="go"]) svg { width: 38px; height: 38px; }
 .skill__icon .is-line {
   fill: none;
   stroke: currentColor;
